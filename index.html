@@ -1,88 +1,425 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><meta name="theme-color" content="#f5f2ea"><meta name="description" content="하루에 한 문장, 지금의 마음을 적어두면 꼭 일 년 뒤에 다시 읽을 수 있는 일기. 구글 계정으로 로그인해 여러 기기에서 이어 써요."><meta property="og:type" content="website"><meta property="og:site_name" content="한 해 뒤의 나에게"><meta property="og:title" content="한 해 뒤의 나에게"><meta property="og:description" content="오늘을 한 문장으로 남겨두면, 꼭 일 년이 지난 뒤에 다시 만날 수 있어요."><meta property="og:url" content="https://eunyool10.github.io/one-year-diary/"><meta property="og:image" content="https://eunyool10.github.io/one-year-diary/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="일 년 뒤에 열리는 문장 카드"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><title>한 해 뒤의 나에게</title><style>
-:root{color-scheme:light;--ink:#2f3a35;--muted:#78817a;--paper:#fbfaf6;--green:#718879;--line:#e7e4da}*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:var(--ink);font-family:ui-serif,"Noto Serif KR",serif;min-height:100vh}.shell{max-width:1040px;margin:auto;padding:38px 28px 60px}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:14px;letter-spacing:.12em;color:#64776a}.brand b{font-weight:600}.year{font:12px system-ui;color:var(--muted)}header{margin:72px auto 44px;max-width:650px;text-align:center}header .eyebrow{font:11px system-ui;letter-spacing:.2em;color:#879389}h1{font-size:clamp(34px,6vw,54px);font-weight:500;letter-spacing:-.06em;line-height:1.26;margin:18px 0 14px}header p{color:var(--muted);font-size:15px;line-height:1.9;margin:0}.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:27px;box-shadow:0 8px 30px #484a3710}.card h2{font-size:19px;font-weight:500;margin:0 0 6px}.sub{font:12px system-ui;color:var(--muted);margin:0 0 23px}.date{font:13px system-ui;color:#728177;margin:0 0 12px}.prompt{font-size:17px;line-height:1.65;margin:0 0 14px}.field{width:100%;min-height:132px;resize:vertical;background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:15px;font:16px/1.8 ui-serif,"Noto Serif KR",serif;color:var(--ink);outline:none}.field:focus{border-color:#9aac9d;box-shadow:0 0 0 3px #7188791c}.row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font:11px system-ui;color:var(--muted)}button{border:0;border-radius:9px;background:#718879;color:#fff;padding:11px 17px;font:13px system-ui;cursor:pointer}button:hover{background:#5c7062}button:disabled{opacity:.42;cursor:not-allowed}.note{font:11px/1.6 system-ui;color:#93988e;margin:15px 0 0}.list-head{display:flex;align-items:center;justify-content:space-between}.count{font:11px system-ui;color:var(--muted)}.entries{display:grid;gap:10px;margin-top:19px}.entry{border:1px solid var(--line);background:#fffefa;border-radius:12px;padding:15px}.entrytop{display:flex;justify-content:space-between;align-items:center;font:11px system-ui;color:var(--muted);margin-bottom:10px}.lock{color:#8b907c}.entrytext{font-size:14px;line-height:1.75;white-space:pre-wrap}.entry.locked .entrytext{color:#9c9e95;filter:blur(4px);user-select:none}.empty{text-align:center;padding:40px 10px;color:#9a9e95;font-size:13px;line-height:1.8}.empty span{display:block;font-size:25px;margin-bottom:12px}.foot{text-align:center;font:11px system-ui;color:#a0a398;margin:28px 0 0}@media(max-width:720px){.shell{padding:25px 17px 44px}header{margin:58px auto 35px}.layout{grid-template-columns:1fr}.card{padding:22px}}
+<html lang="ko" data-theme="light" data-font="m" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://*.googleapis.com https://apis.google.com; frame-src https://one-year-diary.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>한 해 뒤의 나에게</title>
+<meta name="description" content="하루에 한 문장, 지금의 마음을 적어 봉인하면 꼭 1년 뒤에 편지처럼 다시 열리는 일기. 구글 계정으로 로그인해 여러 기기에서 이어 써요.">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2.0.0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한 해 뒤의 나에게">
+<meta property="og:title" content="한 해 뒤의 나에게">
+<meta property="og:description" content="오늘을 한 문장으로 봉인해 두면, 꼭 1년이 지난 날 편지처럼 다시 열려요.">
+<meta property="og:url" content="https://eunyool10.github.io/one-year-diary/">
+<meta property="og:image" content="https://eunyool10.github.io/one-year-diary/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="편지지에 오늘의 한 문장을 적는 화면">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="./css/app.css?v=2.0.0">
+<script src="./js/boot.js?v=2.0.0"></script>
+<link rel="modulepreload" href="./js/app.js?v=2.0.0">
+</head>
+<body class="is-booting">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="envelope" viewBox="0 0 240 160">
+    <rect x="1" y="1" width="238" height="158" rx="3" class="env-face"/>
+    <path d="M2 158 L104 84 M238 158 L136 84" class="env-fold"/>
+    <path d="M1.5 2 L120 96 L238.5 2 Z" class="env-flap"/>
+    <circle cx="120" cy="94" r="15" class="env-seal"/>
+    <circle cx="120" cy="94" r="9.5" class="env-seal-ring"/>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 28 20">
+    <rect x="1" y="1" width="26" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M1.8 2 L14 11 L26.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="14" cy="11" r="3.3" class="mark-seal"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
 
-.auth-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px;padding:18px 22px}.auth-title{font-size:14px;margin:0 0 5px}.auth-status{font:12px/1.6 system-ui;color:var(--muted);margin:0}.auth-actions{display:flex;gap:9px;flex-shrink:0}.secondary{background:#e9ece7;color:#4f6154}.secondary:hover{background:#dde3dc}.config-note{color:#9a7355}
-@media(max-width:720px){.auth-card{align-items:flex-start;flex-direction:column}.auth-actions{width:100%}.auth-actions button{flex:1}}
-</style></head><body><main class="shell"><div class="top"><div class="brand">✳ <b>한 해 뒤의 나에게</b></div><div class="year" id="today"></div></div><header><div class="eyebrow">A LETTER TO YOUR FUTURE SELF</div><h1>오늘을 한 문장으로<br>남겨보세요.</h1><p>지금의 마음을 적어두면, 꼭 일 년이 지난 뒤에 다시 만날 수 있어요.<br>미래의 내가 오늘의 나에게서 받는 작은 편지처럼.</p></header><section class="card auth-card" aria-label="계정 로그인"><div><h2 class="auth-title">내 기록을 안전하게 보관하기</h2><p id="authStatus" class="auth-status">Firebase 설정을 완료하면 Google 로그인과 기기 간 동기화를 사용할 수 있어요.</p></div><div class="auth-actions"><button id="loginButton" disabled>Google로 로그인</button><button id="logoutButton" class="secondary" hidden>로그아웃</button></div></section><section class="layout"><article class="card"><h2>오늘의 한 문장</h2><p class="sub">하루에 한 번, 지금 떠오르는 문장을 남겨요.</p><div class="date" id="entryDate"></div><p class="prompt">오늘 당신의 마음에 남은 것은 무엇인가요?</p><textarea id="sentence" class="field" maxlength="180" placeholder="오늘을 기억하게 해줄 한 문장…"></textarea><div class="row"><span id="chars">0 / 180</span><button id="save">오늘의 문장 저장하기</button></div><p class="note">저장한 문장은 Google 계정에 보관되며, 작성일로부터 1년이 지나야 내용을 볼 수 있어요.</p></article><article class="card"><div class="list-head"><div><h2>시간이 건네준 문장</h2><p class="sub" style="margin:6px 0 0">일 년이 지난 오늘, 다시 읽을 수 있어요.</p></div><div class="count" id="count"></div></div><div class="entries" id="entries"></div></article></section><p class="foot">오늘의 마음을 미래의 나에게 맡겨두세요 · 로그인한 Google 계정에 기록을 보관합니다</p></main><script type="module">
-import { firebaseConfig } from './firebase-config.js';
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, doc, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, Timestamp, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+<div class="boot" id="boot" aria-hidden="true">
+  <svg class="boot-mark" viewBox="0 0 28 20"><use href="#mark"/></svg>
+  <span class="boot-line"><i></i></span>
+</div>
 
-const $=id=>document.getElementById(id);
-const todayISO=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const fmt=s=>new Intl.DateTimeFormat('ko-KR',{dateStyle:'long'}).format(new Date(s+'T12:00:00'));
-let day=todayISO(), entries=[], currentUser=null, db=null, auth=null;
-const ready=Boolean(firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId && !firebaseConfig.apiKey.startsWith('YOUR_'));
-$('today').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long'}).format(new Date());
-$('entryDate').textContent=fmt(day);
-$('chars').textContent='0 / 180';
-$('sentence').addEventListener('input',()=>$('chars').textContent=`${$('sentence').value.length} / 180`);
-$('loginButton').disabled=!ready;
-if(!ready){$('authStatus').textContent='firebase-config.js에 Firebase 웹 앱 설정을 입력하면 Google 로그인을 켤 수 있어요.';$('authStatus').classList.add('config-note')}
-$('loginButton').addEventListener('click',async()=>{if(!auth)return;try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$('authStatus').textContent='로그인에 실패했어요. Firebase 인증 도메인과 Google 로그인 설정을 확인해주세요.';console.error(e)}});
-$('logoutButton').addEventListener('click',async()=>{if(auth)await signOut(auth)});
-$('save').disabled=true;
-$('save').addEventListener('click',async()=>{
- const text=$('sentence').value.trim();
- if(!currentUser){$('authStatus').textContent='먼저 Google 계정으로 로그인해주세요.';return}
- if(!text){$('sentence').focus();return}
- const dayRef=doc(db,'users',currentUser.uid,'days',day);
- const sealedRef=doc(db,'users',currentUser.uid,'days',day,'sealed','letter');
- const unlockDate=new Date();unlockDate.setFullYear(unlockDate.getFullYear()+1);unlockDate.setMinutes(unlockDate.getMinutes()+5);
- try{
-  const batch=writeBatch(db);
-  batch.set(dayRef,{date:day,unlockAt:Timestamp.fromDate(unlockDate)});
-  batch.set(sealedRef,{text,createdAt:serverTimestamp(),unlockAt:Timestamp.fromDate(unlockDate)});
-  await batch.commit();
-  $('sentence').value='';$('sentence').disabled=true;$('save').textContent='오늘의 문장을 남겼어요';$('save').disabled=true;
-  await loadEntries();
- }catch(e){$('authStatus').textContent='저장하지 못했어요. Firestore 데이터베이스와 보안 규칙 설정을 확인해주세요.';console.error(e)}
-});
-function render(){
- $('count').textContent=`${entries.length}개의 기록`;$('entries').innerHTML='';
- if(!entries.length){$('entries').innerHTML='<div class="empty"><span>☼</span>아직 남겨진 문장이 없어요.<br>오늘의 마음부터 기록해보세요.</div>';return}
- for(const item of entries){
-  const open=typeof item.text==='string';
-  const box=document.createElement('div');box.className='entry';
-  const top=document.createElement('div');top.className='entrytop';
-  const date=document.createElement('span');date.textContent=fmt(item.date);
-  const status=document.createElement('span');status.className=open?'':'lock';
-  status.textContent=open?'다시 만난 오늘':`🔒 ${new Intl.DateTimeFormat('ko-KR',{dateStyle:'long'}).format(item.unlockAt)}에 열려요`;
-  const body=document.createElement('div');body.className='entrytext';body.textContent=open?item.text:'일 년 뒤에 열리는 문장';
-  top.append(date,status);box.append(top,body);$('entries').append(box);
- }
-}
-async function loadEntries(){
- if(!currentUser){entries=[];render();return}
- const col=collection(db,'users',currentUser.uid,'days');
- const snapshot=await getDocs(query(col,orderBy('date','desc')));
- const now=Date.now(), result=[];
- for(const meta of snapshot.docs){
-  const data=meta.data(), unlockAt=data.unlockAt.toDate();
-  let text=null;
-  if(now>=unlockAt.getTime()){
-   try{const sealed=await getDoc(doc(db,'users',currentUser.uid,'days',meta.id,'sealed','letter'));if(sealed.exists())text=sealed.data().text}catch(e){console.warn('Locked entry was withheld by Firestore rules',e)}
-  }
-  result.push({date:data.date,unlockAt,text});
- }
- entries=result;render();
- const today=entries.find(x=>x.date===day);
- if(today){$('sentence').value=typeof today.text==='string'?today.text:'';$('sentence').disabled=true;$('save').textContent='오늘의 문장을 남겼어요';$('save').disabled=true}
- else{$('sentence').disabled=false;$('sentence').value='';$('save').textContent='오늘의 문장 저장하기';$('save').disabled=false}
- $('chars').textContent=`${$('sentence').value.length} / 180`;
-}
-render();
-if(ready){
- const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
- onAuthStateChanged(auth,async user=>{
-  currentUser=user;
-  $('loginButton').hidden=Boolean(user);$('logoutButton').hidden=!user;
-  $('loginButton').disabled=!user&&!ready;$('save').disabled=!user;
-  if(user){$('authStatus').textContent=`${user.displayName||'로그인됨'} 계정으로 동기화 중`;try{await loadEntries()}catch(e){$('authStatus').textContent='기록을 불러오지 못했어요. Firestore 보안 규칙을 확인해주세요.';console.error(e)}}
-  else{$('authStatus').textContent='로그인하면 기록이 이 계정에 저장되어 여러 기기에서 볼 수 있어요.';entries=[];render();$('sentence').value='';$('sentence').disabled=false;$('save').textContent='오늘의 문장 저장하기'}
- });
-}
-</script><script src="./js/update-check.js" defer></script></body></html>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/today" aria-label="한 해 뒤의 나에게, 오늘 화면으로">
+      <svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand-name">한 해 뒤의 나에게</span>
+    </a>
+    <nav class="tabs" aria-label="주요 메뉴" data-when="in">
+      <a href="#/today" data-nav="today">오늘</a>
+      <a href="#/archive" data-nav="archive">보관함</a>
+      <a href="#/stats" data-nav="stats">통계</a>
+      <a href="#/settings" data-nav="settings">설정</a>
+    </nav>
+    <div class="topbar-end">
+      <time class="top-date" id="topDate"></time>
+      <div class="account" data-when="in">
+        <button type="button" class="avatar-btn" id="accountBtn" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenu">
+          <span class="avatar" id="avatar" aria-hidden="true"></span>
+          <span class="sr-only">계정 메뉴</span>
+        </button>
+        <div class="menu" id="accountMenu" hidden>
+          <div class="menu-who">
+            <strong id="menuName"></strong>
+            <span id="menuEmail"></span>
+          </div>
+          <p class="menu-status"><span class="dot" aria-hidden="true"></span><span id="menuStatus">Google 계정으로 로그인됨</span></p>
+          <a href="#/settings" class="menu-item" data-close-menu>설정</a>
+          <button type="button" class="menu-item" data-action="logout">로그아웃</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-line btn-sm" data-when="out" data-action="login">로그인</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 로그인 전 -->
+  <section class="view view-landing" data-view="landing" hidden>
+    <div class="wrap landing">
+      <div class="landing-copy">
+        <h1 class="serif">오늘의 한 문장을<br>1년 뒤의 나에게.</h1>
+        <p class="lead">하루에 한 문장을 적어 봉인하면, 꼭 1년이 지난 날 편지처럼 다시 열려요. 그때까지는 나도 읽을 수 없어요.</p>
+        <div class="landing-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-action="login" id="loginMain">Google 계정으로 시작하기</button>
+        </div>
+        <p class="msg" id="loginMsg" role="alert" hidden></p>
+        <div class="inapp" id="inappNote" hidden>
+          <p>앱 안에서 열린 브라우저에서는 Google 로그인이 막혀 있어요. 메뉴에서 <b>다른 브라우저로 열기</b>를 누르거나, 주소를 복사해 Chrome이나 Safari에서 열어 주세요.</p>
+          <button type="button" class="btn btn-line btn-sm" data-action="copy-link">주소 복사</button>
+        </div>
+        <p class="fine">같은 Google 계정으로 로그인하면 휴대폰과 PC에서 같은 편지함이 열려요.</p>
+      </div>
+      <figure class="sheet landing-sheet" aria-label="오늘 쓰는 편지지 미리보기">
+        <div class="sheet-head">
+          <span class="sheet-to serif">1년 뒤의 나에게,</span>
+          <span class="sheet-date" id="landingDate"></span>
+        </div>
+        <p class="sheet-prompt"><span class="prompt-label">오늘의 주제</span> <span class="serif" id="landingPrompt"></span></p>
+        <div class="ruled" aria-hidden="true"></div>
+        <figcaption class="landing-foot">오늘 쓰면 <b id="landingOpen"></b>에 열려요.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <ol class="steps">
+        <li><h2 class="serif">쓰기</h2><p>오늘의 주제를 보고, 180자 안에서 지금의 마음을 한 문장으로 적어요. 주제는 건너뛰어도 돼요.</p></li>
+        <li><h2 class="serif">봉인</h2><p>하루에 한 통만 봉인할 수 있어요. 봉인한 편지는 고치거나 지울 수 없어요.</p></li>
+        <li><h2 class="serif">1년 뒤 도착</h2><p>쓴 날로부터 꼭 1년이 지나면 편지가 열려요. 열리는 시각은 서버가 확인해요.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 오늘 -->
+  <section class="view view-today" data-view="today" hidden aria-labelledby="greetTitle">
+    <div class="wrap today-grid">
+      <div class="today-main">
+        <div id="arrivals"></div>
+        <header class="greet">
+          <p class="greet-date" id="greetDate"></p>
+          <h1 class="serif" id="greetTitle" tabindex="-1">오늘의 당신은 어떤 하루를 보냈나요?</h1>
+          <p class="greet-sub" id="greetSub"></p>
+        </header>
+
+        <p class="msg" id="loadMsg" role="alert" hidden></p>
+
+        <form class="sheet write-sheet" id="letterForm" novalidate>
+          <div class="sheet-head">
+            <span class="sheet-to serif">1년 뒤의 나에게,</span>
+            <time class="sheet-date" id="sheetDate"></time>
+          </div>
+          <div class="prompt" id="promptBox">
+            <p class="sheet-prompt"><span class="prompt-label">오늘의 주제</span> <span class="serif" id="promptText"></span></p>
+            <div class="prompt-actions">
+              <button type="button" class="link-btn" id="promptNext">다른 주제</button>
+              <button type="button" class="link-btn" id="promptSkip">주제 없이 쓰기</button>
+            </div>
+          </div>
+          <label class="sr-only" for="sentence">오늘의 한 문장</label>
+          <textarea class="field serif" id="sentence" maxlength="180" rows="4" placeholder="오늘을 기억하게 해 줄 한 문장을 적어 보세요." autocomplete="off" spellcheck="false" aria-describedby="count sheetNote"></textarea>
+          <div class="sheet-foot">
+            <span class="count" id="count">0 / 180</span>
+            <span class="sign serif" id="sign"></span>
+          </div>
+          <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+        </form>
+        <div class="sheet-actions" id="sheetActions">
+          <p class="sheet-note" id="sheetNote"></p>
+          <button type="button" class="btn btn-seal" id="sealBtn" disabled>봉인하기</button>
+        </div>
+
+        <div class="done" id="doneBox" hidden tabindex="-1">
+          <svg class="done-env" viewBox="0 0 240 160" aria-hidden="true"><use href="#envelope"/></svg>
+          <div class="done-copy">
+            <h2 class="serif">오늘의 편지를 봉인했어요</h2>
+            <p id="doneOpen"></p>
+            <p class="done-sub">열리는 날까지는 나도 읽을 수 없어요. 내일 또 한 통 써 볼까요?</p>
+            <a class="link-btn" href="#/archive" id="doneArchive">보관함에서 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="capsule" id="capsule" aria-labelledby="capsuleTitle">
+        <h2 class="serif" id="capsuleTitle">시간 캡슐</h2>
+        <div id="capsuleBody"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 보관함 -->
+  <section class="view view-archive" data-view="archive" hidden aria-labelledby="archiveTitle">
+    <div class="wrap">
+      <header class="page-head">
+        <div>
+          <h1 class="serif" id="archiveTitle" tabindex="-1">보관함</h1>
+          <p class="page-sub" id="archiveSub"></p>
+        </div>
+        <div class="seg" role="tablist" aria-label="보는 방법">
+          <button type="button" role="tab" id="modeCalendar" aria-selected="true" data-mode="calendar">달력</button>
+          <button type="button" role="tab" id="modeList" aria-selected="false" data-mode="list">목록</button>
+        </div>
+      </header>
+
+      <form class="filters" id="filters" role="search" aria-label="편지 찾기">
+        <label class="f-field"><span>연도</span>
+          <select id="fYear"><option value="all">전체</option></select>
+        </label>
+        <label class="f-field"><span>상태</span>
+          <select id="fStatus">
+            <option value="all">전체</option>
+            <option value="open">열린 편지</option>
+            <option value="sealed">봉인된 편지</option>
+          </select>
+        </label>
+        <label class="f-field"><span>날짜</span>
+          <input type="date" id="fDate">
+        </label>
+        <label class="f-field f-sort"><span>정렬</span>
+          <select id="fSort">
+            <option value="desc">최신순</option>
+            <option value="asc">오래된 순</option>
+          </select>
+        </label>
+        <label class="f-field f-search"><span>내용 검색</span>
+          <input type="search" id="fQuery" placeholder="열린 편지에서 찾기" enterkeyhint="search" maxlength="40">
+        </label>
+        <button type="reset" class="link-btn f-reset" id="fReset" hidden>조건 지우기</button>
+      </form>
+      <p class="f-note" id="fNote" hidden>봉인된 편지는 내용을 검색하지 않아요. 날짜와 상태로만 찾을 수 있어요.</p>
+
+      <div class="archive-body" id="archiveBody"></div>
+    </div>
+  </section>
+
+  <!-- 통계 -->
+  <section class="view view-stats" data-view="stats" hidden aria-labelledby="statsTitle">
+    <div class="wrap">
+      <header class="page-head">
+        <div>
+          <h1 class="serif" id="statsTitle" tabindex="-1">통계</h1>
+          <p class="page-sub">봉인한 날짜로 계산해요. 편지 내용은 쓰지 않아요.</p>
+        </div>
+      </header>
+      <div id="statsBody"></div>
+    </div>
+  </section>
+
+  <!-- 설정 -->
+  <section class="view view-settings" data-view="settings" hidden aria-labelledby="settingsTitle">
+    <div class="wrap narrow">
+      <header class="page-head">
+        <div><h1 class="serif" id="settingsTitle" tabindex="-1">설정</h1></div>
+      </header>
+
+      <section class="set-group" aria-labelledby="setAccount">
+        <h2 id="setAccount">계정</h2>
+        <div class="set-profile">
+          <span class="avatar avatar-lg" id="avatarLg" aria-hidden="true"></span>
+          <div>
+            <strong id="setName"></strong>
+            <span id="setEmail"></span>
+          </div>
+        </div>
+        <dl class="set-rows">
+          <div><dt>로그인</dt><dd>Google 계정</dd></div>
+          <div><dt>동기화</dt><dd id="setSync">같은 계정이면 어느 기기에서나 같은 편지함</dd></div>
+          <div><dt>보관 중인 편지</dt><dd id="setCount">—</dd></div>
+        </dl>
+        <button type="button" class="btn btn-line" data-action="logout">로그아웃</button>
+      </section>
+
+      <section class="set-group" aria-labelledby="setScreen">
+        <h2 id="setScreen">화면</h2>
+        <p class="set-hint">이 기기에만 저장돼요.</p>
+        <fieldset class="set-row">
+          <legend>테마</legend>
+          <div class="seg seg-radio">
+            <label><input type="radio" name="theme" value="light"><span>밝게</span></label>
+            <label><input type="radio" name="theme" value="dark"><span>어둡게</span></label>
+            <label><input type="radio" name="theme" value="system"><span>기기 설정</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="set-row">
+          <legend>글자 크기</legend>
+          <div class="seg seg-radio">
+            <label><input type="radio" name="font" value="s"><span>작게</span></label>
+            <label><input type="radio" name="font" value="m"><span>보통</span></label>
+            <label><input type="radio" name="font" value="l"><span>크게</span></label>
+            <label><input type="radio" name="font" value="xl"><span>아주 크게</span></label>
+          </div>
+        </fieldset>
+        <p class="font-preview serif">오늘을 기억하게 해 줄 한 문장</p>
+        <div class="set-row set-switch">
+          <label for="motionToggle">
+            <span>움직임 효과</span>
+            <small>화면 전환, 봉인, 편지 열기 장면</small>
+          </label>
+          <input type="checkbox" role="switch" id="motionToggle" class="switch">
+        </div>
+      </section>
+
+      <section class="set-group" aria-labelledby="setGuide">
+        <h2 id="setGuide">기록 안내</h2>
+        <ul class="facts">
+          <li>하루에 한 통, 180자까지 쓸 수 있어요.</li>
+          <li>날짜는 이 기기의 시간대를 따라요.</li>
+          <li>편지는 봉인한 시각으로부터 1년 5분 뒤에 열려요. 2월 29일에 쓴 편지는 다음 해 3월 1일에 열려요.</li>
+          <li>봉인한 편지는 고치거나 지울 수 없어요.</li>
+          <li>오늘의 주제를 고르고 쓰면, 편지가 열릴 때 그 주제도 함께 보여요.</li>
+          <li>쓰던 글은 이 탭을 닫으면 사라져요.</li>
+        </ul>
+      </section>
+
+      <section class="set-group" aria-labelledby="setPrivacy">
+        <h2 id="setPrivacy">개인정보와 보안</h2>
+        <dl class="set-rows set-rows-wide">
+          <div><dt>저장하는 것</dt><dd>쓴 날짜, 열리는 시각, 편지 문장, 고른 주제</dd></div>
+          <div><dt>저장하는 곳</dt><dd>Google Firebase (Cloud Firestore)</dd></div>
+          <div><dt>로그인 정보</dt><dd>이름, 이메일, 프로필 사진 주소는 Firebase 인증에 있어요. 편지 저장소에는 넣지 않아요.</dd></div>
+          <div><dt>읽을 수 있는 사람</dt><dd>로그인한 본인만. 화면이 아니라 서버 규칙이 확인해요.</dd></div>
+          <div><dt>1년 잠금</dt><dd>열리는 시각 전에는 서버가 본문을 내주지 않아요. 기기 시계를 바꿔도 열리지 않아요.</dd></div>
+          <div><dt>이 기기에 남는 것</dt><dd>화면 설정, 읽은 편지 표시</dd></div>
+        </dl>
+      </section>
+
+      <section class="set-group" aria-labelledby="setInfo">
+        <h2 id="setInfo">정보</h2>
+        <dl class="set-rows">
+          <div><dt>버전</dt><dd>2.0.0</dd></div>
+          <div><dt>문의</dt><dd><a href="https://github.com/EunYool10/one-year-diary/issues" target="_blank" rel="noopener">GitHub Issues</a></dd></div>
+          <div><dt>보안 신고</dt><dd><a href="https://github.com/EunYool10/one-year-diary/security/advisories/new" target="_blank" rel="noopener">비공개로 신고하기</a></dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <section class="view view-loading" data-view="loading" hidden aria-busy="true">
+    <div class="wrap"><p class="loading-text">편지함을 여는 중이에요</p></div>
+  </section>
+</main>
+
+<nav class="bottombar" aria-label="주요 메뉴" data-when="in">
+  <a href="#/today" data-nav="today">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4.2L19.4 8.8a2 2 0 0 0 0-2.8l-1.4-1.4a2 2 0 0 0-2.8 0L4 15.8V20Z M13.5 6.5l4 4"/></svg>
+    <span>오늘</span>
+  </a>
+  <a href="#/archive" data-nav="archive">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v4h-17z M5 8.5v11h14v-11 M10 12.5h4"/></svg>
+    <span>보관함</span>
+  </a>
+  <a href="#/stats" data-nav="stats">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20h17 M6.5 20v-7 M12 20V5.5 M17.5 20v-10"/></svg>
+    <span>통계</span>
+  </a>
+  <a href="#/settings" data-nav="settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9 M17 7h3 M4 17h3 M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+    <span>설정</span>
+  </a>
+</nav>
+
+<!-- 봉인 확인 -->
+<dialog class="dlg" id="confirmDlg" aria-labelledby="confirmTitle">
+  <div class="dlg-box">
+    <h2 class="serif" id="confirmTitle">이 편지를 봉인할까요?</h2>
+    <div class="dlg-letter">
+      <p class="dlg-prompt" id="confirmPrompt" hidden></p>
+      <p class="dlg-text serif" id="confirmText"></p>
+    </div>
+    <dl class="dlg-facts">
+      <div><dt>열리는 날</dt><dd id="confirmOpen"></dd></div>
+    </dl>
+    <p class="dlg-warn">봉인하면 고치거나 지울 수 없고, 열리는 날까지 나도 읽을 수 없어요.</p>
+    <p class="msg" id="confirmMsg" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-line" id="confirmCancel">더 고칠게요</button>
+      <button type="button" class="btn btn-seal" id="confirmSeal">봉인하기</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 편지 읽기 -->
+<dialog class="dlg dlg-letter-view" id="letterDlg" aria-labelledby="letterFrom">
+  <div class="stage" id="letterStage" hidden aria-hidden="true">
+    <svg class="env-anim" viewBox="0 -96 240 260">
+      <path class="ea-flap-open" d="M1.5 1 L120 -86 L238.5 1 Z"/>
+      <g class="ea-paper"><rect x="18" y="14" width="204" height="136" rx="2"/><path d="M44 46H196M44 70H196M44 94H150"/></g>
+      <rect class="ea-face" x="1" y="1" width="238" height="158" rx="3"/>
+      <path class="ea-fold" d="M2 158 L104 84 M238 158 L136 84"/>
+      <path class="ea-flap" d="M1.5 2 L120 96 L238.5 2 Z"/>
+      <g class="ea-seal"><circle cx="120" cy="94" r="15"/><circle class="ea-seal-ring" cx="120" cy="94" r="9.5"/></g>
+    </svg>
+  </div>
+  <article class="letter" id="letterBody">
+    <button type="button" class="icon-btn letter-close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <p class="letter-from" id="letterFrom"></p>
+    <p class="letter-to serif">1년 뒤의 나에게,</p>
+    <p class="letter-prompt" id="letterPrompt" hidden></p>
+    <p class="letter-text serif" id="letterText"></p>
+    <p class="letter-sign serif" id="letterSign"></p>
+    <dl class="letter-meta">
+      <div><dt>쓴 날</dt><dd id="letterWritten"></dd></div>
+      <div><dt>열린 날</dt><dd id="letterOpened"></dd></div>
+    </dl>
+    <div class="letter-nav">
+      <button type="button" class="btn btn-line btn-sm" id="letterPrev">이전 편지</button>
+      <span class="letter-pos" id="letterPos"></span>
+      <button type="button" class="btn btn-line btn-sm" id="letterNext">다음 편지</button>
+    </div>
+  </article>
+</dialog>
+
+<!-- 확인 -->
+<dialog class="dlg" id="askDlg" aria-labelledby="askTitle">
+  <div class="dlg-box dlg-small">
+    <h2 class="serif" id="askTitle"></h2>
+    <p id="askText"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-line" id="askNo">취소</button>
+      <button type="button" class="btn btn-primary" id="askYes">확인</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./js/app.js?v=2.0.0"></script>
+<script src="./js/update-check.js?v=2.0.0" defer></script>
+</body>
+</html>
