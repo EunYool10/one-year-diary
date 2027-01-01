@@ -8,7 +8,7 @@
 <title>한 해 뒤의 나에게</title>
 <meta name="description" content="하루에 한 문장, 지금의 마음을 적어 봉인하면 꼭 1년 뒤에 편지처럼 다시 열리는 일기. 구글 계정으로 로그인해 여러 기기에서 이어 써요.">
 <meta name="theme-color" content="#f5f0e6">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2.0.0">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2.1.0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한 해 뒤의 나에게">
 <meta property="og:title" content="한 해 뒤의 나에게">
@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="./css/app.css?v=2.0.0">
-<script src="./js/boot.js?v=2.0.0"></script>
-<link rel="modulepreload" href="./js/app.js?v=2.0.0">
+<link rel="stylesheet" href="./css/app.css?v=2.1.0">
+<script src="./js/boot.js?v=2.1.0"></script>
+<link rel="modulepreload" href="./js/app.js?v=2.1.0">
 </head>
 <body class="is-booting">
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -301,7 +301,7 @@
           <li>하루에 한 통, 180자까지 쓸 수 있어요.</li>
           <li>날짜는 이 기기의 시간대를 따라요.</li>
           <li>편지는 봉인한 시각으로부터 1년 5분 뒤에 열려요. 2월 29일에 쓴 편지는 다음 해 3월 1일에 열려요.</li>
-          <li>봉인한 편지는 고치거나 지울 수 없어요.</li>
+          <li>봉인한 편지는 고치거나 한 통씩 지울 수 없어요. 탈퇴하면 모두 지워져요.</li>
           <li>오늘의 주제를 고르고 쓰면, 편지가 열릴 때 그 주제도 함께 보여요.</li>
           <li>쓰던 글은 이 탭을 닫으면 사라져요.</li>
         </ul>
@@ -316,13 +316,15 @@
           <div><dt>읽을 수 있는 사람</dt><dd>로그인한 본인만. 화면이 아니라 서버 규칙이 확인해요.</dd></div>
           <div><dt>1년 잠금</dt><dd>열리는 시각 전에는 서버가 본문을 내주지 않아요. 기기 시계를 바꿔도 열리지 않아요.</dd></div>
           <div><dt>이 기기에 남는 것</dt><dd>화면 설정, 읽은 편지 표시</dd></div>
+          <div><dt>지우는 때</dt><dd>탈퇴하면 편지와 로그인 계정을 바로 지워요.</dd></div>
         </dl>
+        <button type="button" class="btn btn-line" id="leaveOpen">회원 탈퇴</button>
       </section>
 
       <section class="set-group" aria-labelledby="setInfo">
         <h2 id="setInfo">정보</h2>
         <dl class="set-rows">
-          <div><dt>버전</dt><dd>2.0.0</dd></div>
+          <div><dt>버전</dt><dd>2.1.0</dd></div>
           <div><dt>문의</dt><dd><a href="https://github.com/EunYool10/one-year-diary/issues" target="_blank" rel="noopener">GitHub Issues</a></dd></div>
           <div><dt>보안 신고</dt><dd><a href="https://github.com/EunYool10/one-year-diary/security/advisories/new" target="_blank" rel="noopener">비공개로 신고하기</a></dd></div>
         </dl>
@@ -405,6 +407,21 @@
   </article>
 </dialog>
 
+<!-- 회원 탈퇴 -->
+<dialog class="dlg" id="leaveDlg" aria-labelledby="leaveTitle">
+  <div class="dlg-box dlg-small">
+    <h2 class="serif" id="leaveTitle">탈퇴할까요?</h2>
+    <p>아직 열리지 않은 편지까지 모든 편지와 로그인 계정이 지워져요. 되돌릴 수 없어요.</p>
+    <p class="dlg-warn">본인 확인을 위해 Google 로그인 창이 한 번 더 열려요.</p>
+    <label class="leave-check"><input type="checkbox" id="leaveCheck"><span>모두 지워지는 것을 확인했어요</span></label>
+    <p class="msg" id="leaveMsg" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-line" id="leaveNo">취소</button>
+      <button type="button" class="btn btn-seal" id="leaveYes" disabled>모두 지우고 탈퇴</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- 확인 -->
 <dialog class="dlg" id="askDlg" aria-labelledby="askTitle">
   <div class="dlg-box dlg-small">
@@ -419,7 +436,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./js/app.js?v=2.0.0"></script>
-<script src="./js/update-check.js?v=2.0.0" defer></script>
+<script type="module" src="./js/app.js?v=2.1.0"></script>
+<script src="./js/update-check.js?v=2.1.0" defer></script>
 </body>
 </html>

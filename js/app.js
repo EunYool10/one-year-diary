@@ -1,14 +1,14 @@
 import * as config from '../firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut }
+import { connectAuthEmulator, deleteUser, getAuth, GoogleAuthProvider, onAuthStateChanged, reauthenticateWithPopup, signInWithPopup, signOut }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { connectFirestoreEmulator, getFirestore } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js';
-import { now, nowDate, syncClock } from './clock.js?v=2.0.0';
-import { createStore, MAX_LENGTH } from './data.js?v=2.0.0';
-import { DAY, addDays, dayKey, daysBetween, daysInMonth, fmt, fmtKey, isDayKey, parseDay, partOfDay, unlockFrom } from './dates.js?v=2.0.0';
-import { PROMPTS, dailyPromptIndex } from './prompts.js?v=2.0.0';
-import { computeStats, monthSeries } from './stats.js?v=2.0.0';
-import { monthChart, yearBars } from './charts.js?v=2.0.0';
+import { now, nowDate, syncClock } from './clock.js?v=2.1.0';
+import { createStore, MAX_LENGTH } from './data.js?v=2.1.0';
+import { DAY, addDays, dayKey, daysBetween, daysInMonth, fmt, fmtKey, isDayKey, parseDay, partOfDay, unlockFrom } from './dates.js?v=2.1.0';
+import { PROMPTS, dailyPromptIndex } from './prompts.js?v=2.1.0';
+import { computeStats, monthSeries } from './stats.js?v=2.1.0';
+import { monthChart, yearBars } from './charts.js?v=2.1.0';
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -283,6 +283,63 @@ async function logout() {
     toast('로그아웃하지 못했어요. 다시 시도해 주세요.');
   }
 }
+
+// ───────── 회원 탈퇴 ─────────
+
+let leaving = false;
+
+function openLeave() {
+  if (!state.user || leaving) return;
+  hideMsg('leaveMsg');
+  $('leaveCheck').checked = false;
+  $('leaveYes').disabled = true;
+  $('leaveYes').textContent = '모두 지우고 탈퇴';
+  $('leaveNo').disabled = false;
+  $('leaveDlg').showModal();
+}
+
+async function leave() {
+  const user = auth?.currentUser;
+  if (!user || leaving || !$('leaveCheck').checked) return;
+  leaving = true;
+  hideMsg('leaveMsg');
+  $('leaveYes').disabled = true;
+  $('leaveNo').disabled = true;
+  $('leaveYes').textContent = '본인 확인 중';
+  try {
+    const provider = new GoogleAuthProvider();
+    if (user.email) provider.setCustomParameters({ login_hint: user.email });
+    await reauthenticateWithPopup(user, provider);
+    await user.getIdToken(true);
+    $('leaveYes').textContent = '지우는 중';
+    await store.removeAll(user.uid);
+    clearDraft();
+    try { localStorage.removeItem(`oyd:read:${user.uid}`); } catch { /* 저장 공간이 막혀 있음 */ }
+    await deleteUser(user);
+    $('leaveDlg').close();
+    toast('편지와 계정을 모두 지웠어요.');
+  } catch (error) {
+    const code = error?.code || '';
+    if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+      console.error(error);
+      showMsg('leaveMsg', code === 'auth/popup-blocked' ? '로그인 창이 막혔어요. 브라우저에서 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.'
+        : code === 'auth/user-mismatch' ? '지금 로그인한 계정과 같은 Google 계정을 골라 주세요.'
+          : '다 지우지 못했어요. 다시 누르면 남은 것부터 이어서 지워요.');
+      if (auth.currentUser) load();
+    }
+  } finally {
+    leaving = false;
+    $('leaveYes').textContent = '모두 지우고 탈퇴';
+    $('leaveYes').disabled = !$('leaveCheck').checked;
+    $('leaveNo').disabled = false;
+  }
+}
+
+$('leaveOpen').addEventListener('click', openLeave);
+$('leaveNo').addEventListener('click', () => $('leaveDlg').close());
+$('leaveCheck').addEventListener('change', event => { $('leaveYes').disabled = !event.target.checked; });
+$('leaveYes').addEventListener('click', leave);
+$('leaveDlg').addEventListener('cancel', event => { if (leaving) event.preventDefault(); });
 
 function avatarInto(el, user) {
   el.textContent = '';

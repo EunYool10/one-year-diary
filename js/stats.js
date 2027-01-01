@@ -1,5 +1,5 @@
 // 기록 통계. 날짜 키 목록(봉인된 편지 포함)만으로 계산하고, 본문은 쓰지 않습니다.
-import { addDays, daysBetween, daysInMonth } from './dates.js?v=2.0.0';
+import { addDays, daysBetween, daysInMonth } from './dates.js?v=2.1.0';
 
 export function computeStats(keys, today) {
   const sorted = [...new Set(keys)].filter(k => k <= today).sort();

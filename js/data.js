@@ -5,8 +5,8 @@
 // 요청마다 그 순간의 서버 시각으로 규칙을 확인하도록, 연결을 이어 쓰지 않는 Firestore Lite(REST)를 씁니다.
 import { collection, doc, getDoc, getDocs, orderBy, query, serverTimestamp, Timestamp, writeBatch }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js';
-import { now } from './clock.js?v=2.0.0';
-import { isDayKey, unlockFrom } from './dates.js?v=2.0.0';
+import { now } from './clock.js?v=2.1.0';
+import { isDayKey, unlockFrom } from './dates.js?v=2.1.0';
 
 export const MAX_LENGTH = 180;
 
@@ -82,5 +82,22 @@ export function createStore(db) {
     return { date: day, unlockAt: unlockAt.toDate(), letter: null, open: false };
   }
 
-  return { loadDays, openDue, seal, forget: () => letters.clear() };
+  // 회원 탈퇴 때 편지와 날짜 기록을 모두 지웁니다. 중간에 끊겨도 다시 부르면 남은 것부터 이어서 지웁니다.
+  async function removeAll(uid) {
+    const snap = await getDocs(collection(db, 'users', uid, 'days'));
+    const days = snap.docs.map(item => item.id);
+    // 규칙이 문서마다 짝 문서를 확인하므로 한 묶음을 작게 둡니다.
+    for (let i = 0; i < days.length; i += 5) {
+      const batch = writeBatch(db);
+      for (const day of days.slice(i, i + 5)) {
+        batch.delete(doc(db, 'users', uid, 'days', day, 'sealed', 'letter'));
+        batch.delete(doc(db, 'users', uid, 'days', day));
+      }
+      await batch.commit();
+    }
+    letters.clear();
+    return days.length;
+  }
+
+  return { loadDays, openDue, seal, removeAll, forget: () => letters.clear() };
 }
